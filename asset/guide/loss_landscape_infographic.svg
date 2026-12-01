@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="360" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    LAND COVER CLASS IMBALANCE &amp; COMPOUND LOSS ARCHITECTURE (PAPER §3.4, §3.8, §3.9)
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Why plain Cross-Entropy collapses on Earth Observation data and how GeoSeg pairs region, boundary &amp; frequency losses
+  </text>
+
+  <!-- Left: Natural Class Imbalance Bars -->
+  <g transform="translate(24, 70)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="340" height="266" rx="12" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="170" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#7dd3fc">TYPICAL EARTH OBSERVATION SKEW</text>
+
+    <text x="16" y="54" font-size="9.5" fill="#e2e8f0">Forest &amp; Grass (&gt;70%)</text>
+    <rect x="16" y="62" width="300" height="16" rx="4" fill="#1e293b"/>
+    <rect x="16" y="62" width="235" height="16" rx="4" fill="#10b981"/>
+
+    <text x="16" y="100" font-size="9.5" fill="#e2e8f0">Urban / Built-up (10–15%)</text>
+    <rect x="16" y="108" width="300" height="16" rx="4" fill="#1e293b"/>
+    <rect x="16" y="108" width="52" height="16" rx="4" fill="#f59e0b"/>
+
+    <text x="16" y="146" font-size="9.5" fill="#e2e8f0">Water &amp; Wetlands (2–5%)</text>
+    <rect x="16" y="154" width="300" height="16" rx="4" fill="#1e293b"/>
+    <rect x="16" y="154" width="22" height="16" rx="4" fill="#38bdf8"/>
+
+    <text x="16" y="192" font-size="9.5" fill="#e2e8f0">Snow &amp; Barren (&lt;1%)</text>
+    <rect x="16" y="200" width="300" height="16" rx="4" fill="#1e293b"/>
+    <rect x="16" y="200" width="8" height="16" rx="4" fill="#ec4899"/>
+
+    <rect x="16" y="226" width="308" height="28" rx="6" fill="#1c0d14" stroke="#f43f5e"/>
+    <text x="170" y="244" text-anchor="middle" font-size="8.8" fill="#fda4af">Naive CE gets ~85% Acc while missing all rivers!</text>
+  </g>
+
+  <!-- Right: 4 Loss Cards -->
+  <g transform="translate(382, 70)" font-family="ui-monospace,Consolas,monospace">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="268" height="125" rx="10" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.3"/>
+    <text x="14" y="22" font-size="10.5" font-weight="800" fill="#6ee7b7">PHASE 3: DICE + CE (EQ. 13)</text>
+    <text x="14" y="42" font-size="9.5" fill="#f8fafc">L_dice_ce = L_Dice + L_CE</text>
+    <text x="14" y="60" font-size="8.8" fill="#94a3b8">• w_k = 1 / log(1.02 + f_k)</text>
+    <text x="14" y="76" font-size="8.8" fill="#94a3b8">• L_CE: smooth early gradients</text>
+    <text x="14" y="92" font-size="8.8" fill="#94a3b8">• L_Dice: optimizes IoU overlap</text>
+    <text x="14" y="110" font-size="8.8" fill="#34d399">Sharpens late boundary masks</text>
+
+    <rect x="286" y="0" width="268" height="125" rx="10" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.3"/>
+    <text x="300" y="22" font-size="10.5" font-weight="800" fill="#d8b4fe">PHASE 2: TVERSKY + CE (EQ. 12)</text>
+    <text x="300" y="42" font-size="9.5" fill="#f8fafc">α = 0.25 (FP) · β = 0.75 (FN)</text>
+    <text x="300" y="60" font-size="8.8" fill="#94a3b8">• TP / (TP + α·FP + β·FN + ε)</text>
+    <text x="300" y="76" font-size="8.8" fill="#94a3b8">• β &gt; α penalizes missed thin</text>
+    <text x="300" y="92" font-size="8.8" fill="#94a3b8">  rivers, roads &amp; rare features</text>
+    <text x="300" y="110" font-size="8.8" fill="#c084fc">Boosts recall on minority classes</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="141" width="268" height="125" rx="10" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="14" y="163" font-size="10.5" font-weight="800" fill="#7dd3fc">PSISRNET: ADAPTIVE MSE+SSIM</text>
+    <text x="14" y="183" font-size="9.5" fill="#f8fafc">L_total = L_2 + L_4 + L_8 (Eq. 28)</text>
+    <text x="14" y="201" font-size="8.8" fill="#94a3b8">• L_i = w_i·L_MSE + (1−w_i)·L_SSIM</text>
+    <text x="14" y="217" font-size="8.8" fill="#94a3b8">• w_i = L_MSE / (L_MSE + L_SSIM)</text>
+    <text x="14" y="233" font-size="8.8" fill="#94a3b8">• Pixel fidelity + structure</text>
+    <text x="14" y="251" font-size="8.8" fill="#38bdf8">Auto-balances across 2×/4×/8×</text>
+
+    <rect x="286" y="141" width="268" height="125" rx="10" fill="url(#cardBg)" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="300" y="163" font-size="10.5" font-weight="800" fill="#fde68a">COLNET: 2D HAAR WAVELET + SOBEL</text>
+    <text x="300" y="183" font-size="9.5" fill="#f8fafc">Applied at 8× SR Output (Eq. 33)</text>
+    <text x="300" y="201" font-size="8.8" fill="#94a3b8">• 0.1·mean|B(ISR)−B(x)| {LH,HL,HH}</text>
+    <text x="300" y="217" font-size="8.8" fill="#94a3b8">• + 0.05·mean|G(ISR)−G(x)| Sobel</text>
+    <text x="300" y="233" font-size="8.8" fill="#94a3b8">• Joint λ_sr=1, λ_w=0.1, λ_seg=1</text>
+    <text x="300" y="251" font-size="8.8" fill="#fbbf24">Preserves directional high freqs</text>
+  </g>
+</svg>

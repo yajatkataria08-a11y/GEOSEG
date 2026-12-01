@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="960" height="270">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="270" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="270" rx="16" fill="url(#dots)" opacity="0.6"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 9: 7-PAGE REACT 18 SPA &amp; LEAFLET GIS NAVIGATION MAP (frontend/src/pages/)
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <!-- Root App.tsx -->
+    <rect x="360" y="48" width="240" height="44" rx="10" fill="#082f49" stroke="#22d3ee" stroke-width="1.6"/>
+    <text x="480" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#cffafe">App.tsx (React 18 + Vite)</text>
+    <text x="480" y="83" text-anchor="middle" font-size="8.5" fill="#67e8f9">caseTransform.ts + /api Proxy</text>
+
+    <!-- Horizontal distribution bus -->
+    <line x1="480" y1="92" x2="480" y2="114" stroke="#22d3ee" stroke-width="1.8"/>
+    <line x1="84" y1="114" x2="876" y2="114" stroke="#22d3ee" stroke-width="1.8"/>
+
+    <!-- 7 Page Branches -->
+    <!-- 1 -->
+    <line x1="84" y1="114" x2="84" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="20" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="83" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Home.tsx</text>
+    <text x="83" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">Pipeline Cards</text>
+    <text x="83" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">13-Band Specs</text>
+    <text x="83" y="216" text-anchor="middle" font-size="8" fill="#38bdf8">/</text>
+
+    <!-- 2 -->
+    <line x1="216" y1="114" x2="216" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="153" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#a855f7"/>
+    <text x="216" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Training.tsx</text>
+    <text x="216" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">Phases 1–4</text>
+    <text x="216" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">Live SVG Curves</text>
+    <text x="216" y="216" text-anchor="middle" font-size="8" fill="#c084fc">/api/training/*</text>
+
+    <!-- 3 -->
+    <line x1="348" y1="114" x2="348" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="285" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#10b981"/>
+    <text x="348" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">Inference.tsx</text>
+    <text x="348" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">TIF/PNG Upload</text>
+    <text x="348" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">Overlay Slider</text>
+    <text x="348" y="216" text-anchor="middle" font-size="8" fill="#34d399">/api/inference/*</text>
+
+    <!-- 4 -->
+    <line x1="480" y1="114" x2="480" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="417" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#22d3ee"/>
+    <text x="480" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#67e8f9">MapView.tsx</text>
+    <text x="480" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">Leaflet AOI Box</text>
+    <text x="480" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">GEE / Synthetic</text>
+    <text x="480" y="216" text-anchor="middle" font-size="8" fill="#22d3ee">/api/aoi/export</text>
+
+    <!-- 5 -->
+    <line x1="612" y1="114" x2="612" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="549" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#ec4899"/>
+    <text x="612" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f9a8d4">Results.tsx</text>
+    <text x="612" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">Split-Slider</text>
+    <text x="612" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">GeoTIFF Export</text>
+    <text x="612" y="216" text-anchor="middle" font-size="8" fill="#f472b6">/api/results/*</text>
+
+    <!-- 6 -->
+    <line x1="744" y1="114" x2="744" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="681" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#f59e0b"/>
+    <text x="744" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">CppDemo.tsx</text>
+    <text x="744" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">7 OOP Patterns</text>
+    <text x="744" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">CLI Benchmark</text>
+    <text x="744" y="216" text-anchor="middle" font-size="8" fill="#fbbf24">/api/cpp-engine</text>
+
+    <!-- 7 -->
+    <line x1="876" y1="114" x2="876" y2="138" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC)"/>
+    <rect x="813" y="142" width="126" height="98" rx="8" fill="url(#nodeBg)" stroke="#60a5fa"/>
+    <text x="876" y="164" text-anchor="middle" font-size="9" font-weight="800" fill="#bfdbfe">SuperRes.tsx</text>
+    <text x="876" y="182" text-anchor="middle" font-size="8" fill="#cbd5e1">1×/4×/8× Slider</text>
+    <text x="876" y="196" text-anchor="middle" font-size="8" fill="#94a3b8">30 AID Classes</text>
+    <text x="876" y="216" text-anchor="middle" font-size="8" fill="#60a5fa">/api/sr/*</text>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="360" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    SLIDING-WINDOW TILING &amp; 2D LINEAR FEATHER BLENDING (PAPER FIG. 3 · EQ. 15–19)
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Default parameters: Tile Size S = 512 px · Overlap O = 32 px · Stride s = S − O = 480 px · n_tiles = ⌈(N − S)/s⌉ + 1
+  </text>
+
+  <!-- Panel A: Single Tile 1D Ramp -->
+  <g transform="translate(26, 70)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="438" height="215" rx="10" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="219" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#7dd3fc">(a) 1D Linear Ramp w_1D(x) for One Tile (S=512, O=32)</text>
+
+    <!-- Plot area -->
+    <rect x="52" y="42" width="356" height="125" fill="#060c1a" stroke="#1e293b"/>
+    <!-- Shaded ramp zones -->
+    <rect x="52" y="42" width="36" height="125" fill="#38bdf8" opacity="0.16"/>
+    <rect x="372" y="42" width="36" height="125" fill="#38bdf8" opacity="0.16"/>
+    <!-- Axes labels -->
+    <text x="46" y="55" text-anchor="end" font-size="9" fill="#94a3b8">1.0</text>
+    <text x="46" y="167" text-anchor="end" font-size="9" fill="#94a3b8">0.0</text>
+    <line x1="52" y1="52" x2="408" y2="52" stroke="#1e293b" stroke-dasharray="3,3"/>
+    <!-- Ramp Line -->
+    <polyline points="52,167 88,52 372,52 408,167" fill="none" stroke="#22d3ee" stroke-width="3"/>
+    <text x="52" y="182" text-anchor="middle" font-size="8.5" fill="#94a3b8">0</text>
+    <text x="88" y="182" text-anchor="middle" font-size="8.5" fill="#38bdf8">32</text>
+    <text x="230" y="182" text-anchor="middle" font-size="8.5" fill="#cbd5e1">Solid Core (w = 1.0)</text>
+    <text x="372" y="182" text-anchor="middle" font-size="8.5" fill="#38bdf8">480</text>
+    <text x="408" y="182" text-anchor="middle" font-size="8.5" fill="#94a3b8">512</text>
+    <text x="230" y="202" text-anchor="middle" font-size="9.5" fill="#67e8f9">W_2D(y, x) = w_1D(y) · w_1D(x)</text>
+  </g>
+
+  <!-- Panel B: Adjacent Tiles Sum = 1 -->
+  <g transform="translate(496, 70)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="438" height="215" rx="10" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.3"/>
+    <text x="219" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#6ee7b7">(b) Adjacent Tiles (Stride 480) Sum to 1.0 in Overlap</text>
+
+    <!-- Plot area -->
+    <rect x="52" y="42" width="356" height="125" fill="#060c1a" stroke="#1e293b"/>
+    <!-- Overlap zone -->
+    <rect x="212" y="42" width="36" height="125" fill="#10b981" opacity="0.22"/>
+    <text x="46" y="55" text-anchor="end" font-size="9" fill="#94a3b8">1.0</text>
+    <text x="46" y="167" text-anchor="end" font-size="9" fill="#94a3b8">0.0</text>
+    <!-- Tile 1 dashed -->
+    <polyline points="52,167 74,52 212,52 248,167" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- Tile 2 dotted -->
+    <polyline points="212,167 248,52 386,52 408,167" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="2,3"/>
+    <!-- Sum solid -->
+    <polyline points="52,167 74,52 386,52 408,167" fill="none" stroke="#34d399" stroke-width="3"/>
+    <!-- Legend -->
+    <text x="115" y="110" font-size="9" fill="#38bdf8">--- Tile 1</text>
+    <text x="115" y="126" font-size="9" fill="#fbbf24">··· Tile 2</text>
+    <text x="285" y="110" font-size="9" font-weight="800" fill="#34d399">━━━ Sum = 1.0</text>
+    <text x="230" y="182" text-anchor="middle" font-size="8.5" fill="#34d399">32 px Overlap: w1 + w2 = 1.0 exact</text>
+    <text x="230" y="202" text-anchor="middle" font-size="9.5" fill="#a7f3d0">Class(y,x) = argmax_c [ A_prob[c] / (A_w + 1e-6) ]</text>
+  </g>
+
+  <!-- Footer Equations & Caveat -->
+  <rect x="26" y="298" width="908" height="46" rx="8" fill="#090f1d" stroke="#334155"/>
+  <text x="480" y="317" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="#e2e8f0">
+    Accumulation: A_prob[:, y:y+S, x:x+S] += P_k ⊙ W_2D   |   A_w[y:y+S, x:x+S] += W_2D   |   src/infer.py
+  </text>
+  <text x="480" y="335" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#fcd34d">
+    Edge-Tile Caveat (§3.6 &amp; §7): Outer scene borders are covered by 1 tile (weights ≈ 0); edge weight floor is planned.
+  </text>
+</svg>

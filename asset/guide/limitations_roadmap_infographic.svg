@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="360" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    SCIENTIFIC INTEGRITY AUDIT: VERIFIED CAPABILITIES, LIMITATIONS &amp; FUTURE WORK (PAPER §7)
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Transparent separation of measured facts from unverified artifacts, synthetic fallbacks, and next engineering steps
+  </text>
+
+  <!-- Panel 1: Verified -->
+  <g transform="translate(24, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="294" height="268" rx="12" fill="#062019" stroke="#10b981" stroke-width="1.4"/>
+    <text x="147" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#6ee7b7">✓ VERIFIED END-TO-END</text>
+    <line x1="14" y1="36" x2="280" y2="36" stroke="#065f46"/>
+    <text x="14" y="56" font-size="9" fill="#d1fae5">• Raw raster → CRS GeoTIFF export</text>
+    <text x="14" y="76" font-size="9" fill="#d1fae5">• 4-phase threshold progression</text>
+    <text x="14" y="92" font-size="8.5" fill="#a7f3d0">  (&gt;93% Acc → &gt;0.52 → &gt;0.74 mIoU)</text>
+    <text x="14" y="114" font-size="9" fill="#d1fae5">• PSISRNet trains cleanly on AID:</text>
+    <text x="14" y="130" font-size="8.5" fill="#a7f3d0">  26.44 (2×), 24.10 (4×), 22.93 (8×)</text>
+    <text x="14" y="152" font-size="9" fill="#d1fae5">• ColNet, UNetFormer, FarSeg scripts</text>
+    <text x="14" y="168" font-size="8.5" fill="#a7f3d0">  execute end-to-end on RTX 5050</text>
+    <text x="14" y="190" font-size="9" fill="#d1fae5">• Scene-level SEN12MS split logic</text>
+    <text x="14" y="210" font-size="9" fill="#d1fae5">• FastAPI + React/Leaflet + C++17</text>
+    <text x="14" y="226" font-size="8.5" fill="#a7f3d0">  full-stack integration</text>
+    <text x="14" y="250" font-size="8.5" font-weight="700" fill="#34d399">Core contribution = Platform integration</text>
+  </g>
+
+  <!-- Panel 2: Current Limitations -->
+  <g transform="translate(333, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="294" height="268" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="147" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#fde68a">! DOCUMENTED LIMITATIONS</text>
+    <line x1="14" y1="36" x2="280" y2="36" stroke="#78350f"/>
+    <text x="14" y="56" font-size="9" fill="#fef3c7">• Phase 3 mIoU not yet tested on</text>
+    <text x="14" y="72" font-size="8.5" fill="#fcd34d">  held-out real scenes; 0.9695 excluded</text>
+    <text x="14" y="92" font-size="9" fill="#fef3c7">• Demo AOI scenes are synthesized;</text>
+    <text x="14" y="108" font-size="8.5" fill="#fcd34d">  per-class IoU/confusion missing</text>
+    <text x="14" y="128" font-size="9" fill="#fef3c7">• ColNet/UNetFormer/FarSeg ran on</text>
+    <text x="14" y="144" font-size="8.5" fill="#fcd34d">  random 30-cls targets (ln 30 ≈ 3.40)</text>
+    <text x="14" y="164" font-size="9" fill="#fef3c7">• PSISRNet trained on RGB AID (not S2);</text>
+    <text x="14" y="180" font-size="8.5" fill="#fcd34d">  8× 1.25m is nominal, not true GSD</text>
+    <text x="14" y="200" font-size="9" fill="#fef3c7">• No ablations yet (3/16, feathering)</text>
+    <text x="14" y="220" font-size="9" fill="#fef3c7">• Scene outer edge tiles get w ≈ 0</text>
+    <text x="14" y="240" font-size="9" fill="#fef3c7">• No API auth; 4.8×/&lt;1.5s un-timed</text>
+  </g>
+
+  <!-- Panel 3: Future Work -->
+  <g transform="translate(642, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="294" height="268" rx="12" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="147" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#7dd3fc">→ NEXT RESEARCH STEPS</text>
+    <line x1="14" y1="36" x2="280" y2="36" stroke="#0369a1"/>
+    <text x="14" y="56" font-size="9" fill="#e0f2fe">1. Confirm Phase 3 on held-out real</text>
+    <text x="14" y="72" font-size="8.5" fill="#bae6fd">   scenes (per-class IoU, F1, matrix)</text>
+    <text x="14" y="94" font-size="9" fill="#e0f2fe">2. Train ColNet, UNetFormer, FarSeg</text>
+    <text x="14" y="110" font-size="8.5" fill="#bae6fd">   on real 30-cls labels w/ fixed seeds</text>
+    <text x="14" y="132" font-size="9" fill="#e0f2fe">3. Run uniform baselines &amp; ablations</text>
+    <text x="14" y="148" font-size="8.5" fill="#bae6fd">   (3/16 init, feathering, PSISRNet)</text>
+    <text x="14" y="170" font-size="9" fill="#e0f2fe">4. Train SR on Sentinel-2 with real</text>
+    <text x="14" y="186" font-size="8.5" fill="#bae6fd">   sensor blur/noise degradation</text>
+    <text x="14" y="208" font-size="9" fill="#e0f2fe">5. Add edge-weight floor, uncertainty</text>
+    <text x="14" y="224" font-size="8.5" fill="#bae6fd">   maps, DeepLabv3+/FPN benchmarks,</text>
+    <text x="14" y="240" font-size="8.5" fill="#bae6fd">   change detection, auth &amp; Docker</text>
+  </g>
+</svg>

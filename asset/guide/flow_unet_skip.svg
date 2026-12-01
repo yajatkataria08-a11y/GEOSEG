@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="310" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="310" rx="16" fill="url(#dots)" opacity="0.6"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 3: RESNET-34 U-NET ENCODER-DECODER &amp; SKIP CONNECTION PATHS
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <!-- Top Row: Encoder Left to Right -->
+    <rect x="20" y="52" width="142" height="62" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="91" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Input</text>
+    <text x="91" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">[B, 16, 512, 512]</text>
+    <text x="91" y="104" text-anchor="middle" font-size="8" fill="#94a3b8">16-ch expanded</text>
+    <line x1="162" y1="83" x2="182" y2="83" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="186" y="52" width="142" height="62" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="257" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Enc 1 (conv1)</text>
+    <text x="257" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">64 ch · 256×256</text>
+    <text x="257" y="104" text-anchor="middle" font-size="8" fill="#38bdf8">7×7, stride 2</text>
+    <line x1="328" y1="83" x2="348" y2="83" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="352" y="52" width="142" height="62" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="423" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Enc 2 (Stage 1)</text>
+    <text x="423" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">64 ch · 128×128</text>
+    <text x="423" y="104" text-anchor="middle" font-size="8" fill="#38bdf8">Residual Blocks</text>
+    <line x1="494" y1="83" x2="514" y2="83" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="518" y="52" width="142" height="62" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="589" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Enc 3 (Stage 2)</text>
+    <text x="589" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">128 ch · 64×64</text>
+    <text x="589" y="104" text-anchor="middle" font-size="8" fill="#38bdf8">Residual Blocks</text>
+    <line x1="660" y1="83" x2="680" y2="83" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="684" y="52" width="142" height="62" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="755" y="73" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">Enc 4 (Stage 3)</text>
+    <text x="755" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">256 ch · 32×32</text>
+    <text x="755" y="104" text-anchor="middle" font-size="8" fill="#38bdf8">Residual Blocks</text>
+
+    <!-- Bottleneck on Right Turn -->
+    <path d="M 826 83 L 882 83 L 882 142" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrG)"/>
+    <rect x="810" y="146" width="132" height="58" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.6"/>
+    <text x="876" y="168" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">Bottleneck</text>
+    <text x="876" y="184" text-anchor="middle" font-size="8.8" fill="#d1fae5">512 ch · 16×16</text>
+    <text x="876" y="198" text-anchor="middle" font-size="8" fill="#a7f3d0">Stage 4</text>
+    <path d="M 876 204 L 876 248 L 830 248" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrV)"/>
+
+    <!-- Bottom Row: Decoder Right to Left -->
+    <rect x="684" y="216" width="142" height="62" rx="8" fill="#1e1b4b" stroke="#a855f7"/>
+    <text x="755" y="237" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Dec 1 (+Skip 4)</text>
+    <text x="755" y="254" text-anchor="middle" font-size="8.8" fill="#e9d5ff">256 ch · 32×32</text>
+    <text x="755" y="268" text-anchor="middle" font-size="8" fill="#c084fc">Upsample ×2</text>
+    <line x1="684" y1="247" x2="664" y2="247" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+    <rect x="518" y="216" width="142" height="62" rx="8" fill="#1e1b4b" stroke="#a855f7"/>
+    <text x="589" y="237" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Dec 2 (+Skip 3)</text>
+    <text x="589" y="254" text-anchor="middle" font-size="8.8" fill="#e9d5ff">128 ch · 64×64</text>
+    <text x="589" y="268" text-anchor="middle" font-size="8" fill="#c084fc">Upsample ×2</text>
+    <line x1="518" y1="247" x2="498" y2="247" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+    <rect x="352" y="216" width="142" height="62" rx="8" fill="#1e1b4b" stroke="#a855f7"/>
+    <text x="423" y="237" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Dec 3 (+Skip 2)</text>
+    <text x="423" y="254" text-anchor="middle" font-size="8.8" fill="#e9d5ff">64 ch · 128×128</text>
+    <text x="423" y="268" text-anchor="middle" font-size="8" fill="#c084fc">Upsample ×2</text>
+    <line x1="352" y1="247" x2="332" y2="247" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arrV)"/>
+
+    <rect x="186" y="216" width="142" height="62" rx="8" fill="#1e1b4b" stroke="#a855f7"/>
+    <text x="257" y="237" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Dec 4 (+Skip 1)</text>
+    <text x="257" y="254" text-anchor="middle" font-size="8.8" fill="#e9d5ff">64 ch · 256×256</text>
+    <text x="257" y="268" text-anchor="middle" font-size="8" fill="#c084fc">Upsample ×2</text>
+    <line x1="186" y1="247" x2="166" y2="247" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrG)"/>
+
+    <rect x="20" y="216" width="142" height="62" rx="8" fill="#052e16" stroke="#10b981" stroke-width="1.5"/>
+    <text x="91" y="237" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">Final Head (No Skip)</text>
+    <text x="91" y="254" text-anchor="middle" font-size="8.8" fill="#f8fafc">[B, 11, 512, 512]</text>
+    <text x="91" y="268" text-anchor="middle" font-size="8" fill="#34d399">Up ×2 → 11 Classes</text>
+
+    <!-- Vertical Skip Connectors -->
+    <line x1="257" y1="114" x2="257" y2="212" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrC)"/>
+    <text x="264" y="166" font-size="8.5" fill="#22d3ee">Skip 1</text>
+
+    <line x1="423" y1="114" x2="423" y2="212" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrC)"/>
+    <text x="430" y="166" font-size="8.5" fill="#22d3ee">Skip 2</text>
+
+    <line x1="589" y1="114" x2="589" y2="212" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrC)"/>
+    <text x="596" y="166" font-size="8.5" fill="#22d3ee">Skip 3</text>
+
+    <line x1="755" y1="114" x2="755" y2="212" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrC)"/>
+    <text x="762" y="166" font-size="8.5" fill="#22d3ee">Skip 4</text>
+  </g>
+</svg>

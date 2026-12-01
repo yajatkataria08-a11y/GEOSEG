@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="360" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="360" rx="16" fill="url(#dots)" opacity="0.6"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 7: NATIVE C++17 UML CLASS &amp; INHERITANCE DIAGRAM (backend/include/)
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <!-- Image<T> -->
+    <rect x="24" y="48" width="265" height="114" rx="8" fill="url(#nodeBg)" stroke="#a855f7"/>
+    <rect x="24" y="48" width="265" height="22" rx="8" fill="#6b21a8" opacity="0.5"/>
+    <text x="156" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f3e8ff">template&lt;T&gt; Image&lt;T&gt;</text>
+    <text x="34" y="85" font-size="8.5" fill="#94a3b8">- data_ : vector&lt;T&gt; (CHW)</text>
+    <text x="34" y="99" font-size="8.5" fill="#94a3b8">- channels_, height_, width_</text>
+    <line x1="24" y1="107" x2="289" y2="107" stroke="#334155"/>
+    <text x="34" y="123" font-size="8.5" fill="#d8b4fe">+ at(c,y,x), crop(y,x,h,w)</text>
+    <text x="34" y="138" font-size="8.5" fill="#d8b4fe">+ op+, op-, op*, op/ (if constexpr)</text>
+    <text x="34" y="153" font-size="8" fill="#cbd5e1">Aliases: ImageU8, ImageU16, ImageF32</text>
+
+    <!-- ImageProcessor -->
+    <rect x="345" y="48" width="270" height="114" rx="8" fill="url(#nodeBg)" stroke="#22d3ee" stroke-width="1.5"/>
+    <rect x="345" y="48" width="270" height="22" rx="8" fill="#0e7490" opacity="0.55"/>
+    <text x="480" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#cffafe">&lt;&lt;abstract&gt;&gt; ImageProcessor</text>
+    <text x="355" y="85" font-size="8.5" fill="#fb7185">- copy ctor / assign = delete</text>
+    <line x1="345" y1="95" x2="615" y2="95" stroke="#334155"/>
+    <text x="355" y="114" font-size="8.5" fill="#67e8f9">+ process(ImageF32)* : ImageF32</text>
+    <text x="355" y="130" font-size="8.5" fill="#67e8f9">+ getInfo() const* : string</text>
+    <text x="355" y="146" font-size="8.5" fill="#94a3b8">+ virtual ~ImageProcessor() = default</text>
+
+    <!-- SpectralIndex + Derived -->
+    <rect x="670" y="48" width="265" height="114" rx="8" fill="url(#nodeBg)" stroke="#f59e0b"/>
+    <rect x="670" y="48" width="265" height="22" rx="8" fill="#b45309" opacity="0.5"/>
+    <text x="802" y="63" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef3c7">&lt;&lt;abstract&gt;&gt; SpectralIndex</text>
+    <text x="680" y="85" font-size="8.5" fill="#fde68a">+ compute(bands)* : float</text>
+    <text x="680" y="100" font-size="8.5" fill="#fde68a">+ computeImage(ImageF32)*</text>
+    <line x1="670" y1="109" x2="935" y2="109" stroke="#334155"/>
+    <text x="680" y="126" font-size="8.5" fill="#cbd5e1">Subclasses: NDVI | NDWI | NDBI</text>
+    <text x="680" y="142" font-size="8.5" fill="#fbbf24">Factory: createIndex(name)</text>
+
+    <!-- Inheritance arrows up to ImageProcessor -->
+    <line x1="160" y1="216" x2="160" y2="188" stroke="#22d3ee" stroke-width="1.6"/>
+    <line x1="480" y1="216" x2="480" y2="164" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#umlInh)"/>
+    <line x1="802" y1="216" x2="802" y2="188" stroke="#22d3ee" stroke-width="1.6"/>
+    <line x1="160" y1="188" x2="802" y2="188" stroke="#22d3ee" stroke-width="1.6"/>
+
+    <!-- BandMathEngine -->
+    <rect x="24" y="216" width="275" height="122" rx="8" fill="url(#nodeBg)" stroke="#10b981"/>
+    <rect x="24" y="216" width="275" height="22" rx="8" fill="#047857" opacity="0.5"/>
+    <text x="161" y="231" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d1fae5">BandMathEngine</text>
+    <text x="34" y="253" font-size="8.5" fill="#94a3b8">- bandOrder_ : vector&lt;string&gt;</text>
+    <text x="34" y="268" font-size="8.5" fill="#94a3b8">- indices_ : vector&lt;unique_ptr&gt;</text>
+    <line x1="24" y1="276" x2="299" y2="276" stroke="#334155"/>
+    <text x="34" y="294" font-size="8.5" fill="#6ee7b7">+ process(ImageF32) → (N+M) ch</text>
+    <text x="34" y="310" font-size="8.5" fill="#cbd5e1">+ computeNDVI/NDWI/NDBI()</text>
+    <text x="34" y="326" font-size="8" fill="#34d399">Exposed to Python via pybind11</text>
+
+    <!-- TileManager -->
+    <rect x="342" y="216" width="275" height="122" rx="8" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <rect x="342" y="216" width="275" height="22" rx="8" fill="#0369a1" opacity="0.5"/>
+    <text x="479" y="231" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e0f2fe">TileManager</text>
+    <text x="352" y="253" font-size="8.5" fill="#94a3b8">- tileSize_, overlap_, stride_</text>
+    <line x1="342" y1="264" x2="617" y2="264" stroke="#334155"/>
+    <text x="352" y="282" font-size="8.5" fill="#7dd3fc">+ splitIntoTiles(ImageF32)</text>
+    <text x="352" y="298" font-size="8.5" fill="#7dd3fc">+ stitchTiles(tiles, H, W)</text>
+    <text x="352" y="314" font-size="8.5" fill="#cbd5e1">Returns Tile(data, x, y, w, h)</text>
+
+    <!-- GeoTIFFHandler -->
+    <rect x="660" y="216" width="275" height="122" rx="8" fill="url(#nodeBg)" stroke="#ec4899"/>
+    <rect x="660" y="216" width="275" height="22" rx="8" fill="#9d174d" opacity="0.5"/>
+    <text x="797" y="231" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fce7f3">GeoTIFFHandler [RAII]</text>
+    <text x="670" y="253" font-size="8.5" fill="#94a3b8">- meta_ : RasterMetadata (CRS,</text>
+    <text x="670" y="268" font-size="8.5" fill="#94a3b8">  affine[6], BoundingBox)</text>
+    <line x1="660" y1="276" x2="935" y2="276" stroke="#334155"/>
+    <text x="670" y="294" font-size="8.5" fill="#f9a8d4">+ open(path), read(), write()</text>
+    <text x="670" y="310" font-size="8.5" fill="#cbd5e1">+ ~GeoTIFFHandler() cleanup</text>
+  </g>
+</svg>

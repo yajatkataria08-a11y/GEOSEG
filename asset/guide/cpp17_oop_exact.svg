@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="390" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    NATIVE C++17 OOP ENGINE (backend/) — EXACT CLASS HIERARCHY &amp; 7 PARADIGMS
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Static Lib (geoseg_lib) + CLI (geoseg_backend) + Optional pybind11 Module · Reached via /api/cpp-engine/run
+  </text>
+
+  <!-- Top Center: ImageProcessor (Abstraction) -->
+  <g transform="translate(335, 66)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="290" height="92" rx="10" fill="url(#cardBg)" stroke="#22d3ee" stroke-width="1.5"/>
+    <rect width="290" height="24" rx="10" fill="#0e7490" opacity="0.55"/>
+    <text x="145" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#cffafe">&lt;&lt;abstract&gt;&gt; ImageProcessor [Abstraction]</text>
+    <text x="14" y="42" font-size="9" fill="#cbd5e1">+ virtual ImageF32 process(input) = 0</text>
+    <text x="14" y="57" font-size="9" fill="#cbd5e1">+ virtual string getInfo() const = 0</text>
+    <text x="14" y="72" font-size="9" fill="#94a3b8">+ virtual ~ImageProcessor() = default</text>
+    <text x="14" y="86" font-size="8.5" fill="#fb7185">- copy ctor/assign deleted (no slicing)</text>
+  </g>
+
+  <!-- Top Left: Image<T> & BoundingBox (Templates + Operator Overloading) -->
+  <g transform="translate(24, 66)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="285" height="92" rx="10" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.4"/>
+    <rect width="285" height="24" rx="10" fill="#6b21a8" opacity="0.55"/>
+    <text x="142" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#f3e8ff">template&lt;T&gt; Image&lt;T&gt; [Templates + Ops]</text>
+    <text x="14" y="42" font-size="9" fill="#cbd5e1">• Contiguous CHW std::vector&lt;T&gt; data_</text>
+    <text x="14" y="57" font-size="9" fill="#cbd5e1">• Bounds-checked at(c,y,x), crop(...)</text>
+    <text x="14" y="72" font-size="9" fill="#d8b4fe">• +, -, *, / (if constexpr ε=1e-6 float)</text>
+    <text x="14" y="86" font-size="8.5" fill="#94a3b8">• BoundingBox: WGS-84 contains(lon,lat)</text>
+  </g>
+
+  <!-- Top Right: SpectralIndex + Factory (Polymorphism + Factory) -->
+  <g transform="translate(651, 66)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="285" height="92" rx="10" fill="url(#cardBg)" stroke="#f59e0b" stroke-width="1.4"/>
+    <rect width="285" height="24" rx="10" fill="#b45309" opacity="0.55"/>
+    <text x="142" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#fef3c7">SpectralIndex + createIndex() [Factory]</text>
+    <text x="14" y="42" font-size="9" fill="#cbd5e1">• Abstract SpectralIndex::compute(...)</text>
+    <text x="14" y="57" font-size="9" fill="#fde68a">• Derived: NDVI, NDWI, NDBI [Polymorph]</text>
+    <text x="14" y="72" font-size="9" fill="#cbd5e1">• createIndex(name) → unique_ptr</text>
+    <text x="14" y="86" font-size="8.5" fill="#94a3b8">• Dynamic dispatch via base pointer</text>
+  </g>
+
+  <!-- Inheritance lines from ImageProcessor -->
+  <line x1="480" y1="158" x2="480" y2="180" stroke="#22d3ee" stroke-width="1.6"/>
+  <line x1="170" y1="180" x2="790" y2="180" stroke="#22d3ee" stroke-width="1.6"/>
+  <line x1="170" y1="180" x2="170" y2="202" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <line x1="480" y1="180" x2="480" y2="202" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <line x1="790" y1="180" x2="790" y2="202" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+
+  <!-- Derived 1: BandMathEngine -->
+  <g transform="translate(24, 206)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="292" height="114" rx="10" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.4"/>
+    <rect width="292" height="24" rx="10" fill="#047857" opacity="0.55"/>
+    <text x="146" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#d1fae5">BandMathEngine [Encapsulation]</text>
+    <text x="14" y="44" font-size="9" fill="#94a3b8">- bandOrder_ : vector&lt;string&gt;</text>
+    <text x="14" y="60" font-size="9" fill="#94a3b8">- indices_ : vector&lt;unique_ptr&gt;</text>
+    <text x="14" y="78" font-size="9" fill="#6ee7b7">+ process(ImageF32) → N+M stack</text>
+    <text x="14" y="94" font-size="9" fill="#cbd5e1">+ computeNDVI / NDWI / NDBI</text>
+    <text x="14" y="108" font-size="8.5" fill="#34d399">Bound to Python via pybind11</text>
+  </g>
+
+  <!-- Derived 2: TileManager -->
+  <g transform="translate(334, 206)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="292" height="114" rx="10" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <rect width="292" height="24" rx="10" fill="#0369a1" opacity="0.55"/>
+    <text x="146" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#e0f2fe">TileManager [Geometry &amp; Tiling]</text>
+    <text x="14" y="44" font-size="9" fill="#94a3b8">- tileSize_, overlap_, stride_</text>
+    <text x="14" y="60" font-size="9" fill="#cbd5e1">• struct Tile (data, x, y, w, h)</text>
+    <text x="14" y="78" font-size="9" fill="#7dd3fc">+ splitIntoTiles(ImageF32)</text>
+    <text x="14" y="94" font-size="9" fill="#cbd5e1">+ stitchTiles(tiles, H, W)</text>
+    <text x="14" y="108" font-size="8.5" fill="#38bdf8">Zero-pads edge boundary tiles</text>
+  </g>
+
+  <!-- Derived 3: GeoTIFFHandler -->
+  <g transform="translate(644, 206)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="292" height="114" rx="10" fill="url(#cardBg)" stroke="#ec4899" stroke-width="1.4"/>
+    <rect width="292" height="24" rx="10" fill="#9d174d" opacity="0.55"/>
+    <text x="146" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#fce7f3">GeoTIFFHandler [RAII Pattern]</text>
+    <text x="14" y="44" font-size="9" fill="#94a3b8">• RasterMetadata (CRS, 6-affine,</text>
+    <text x="14" y="60" font-size="9" fill="#94a3b8">  width, height, bounds)</text>
+    <text x="14" y="78" font-size="9" fill="#f9a8d4">+ open(), read(), write()</text>
+    <text x="14" y="94" font-size="9" fill="#cbd5e1">• Deterministic ctor/dtor cleanup</text>
+    <text x="14" y="108" font-size="8.5" fill="#f472b6">Zero resource leaks on exception</text>
+  </g>
+
+  <!-- Bottom 7-Paradigm Strip -->
+  <rect x="24" y="334" width="912" height="40" rx="8" fill="#090f1d" stroke="#334155"/>
+  <text x="480" y="351" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="#e2e8f0">
+    7 OOP Paradigms: [1] Abstraction · [2] Polymorphism · [3] Encapsulation · [4] Operator Overloading · [5] Templates · [6] RAII · [7] Factory
+  </text>
+  <text x="480" y="366" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.8" fill="#fcd34d">
+    Paper §4 &amp; §6.4: Doc-reported 4.8× NumPy speedup lacks hardware profile &amp; was not re-measured; production tiling runs in src/infer.py.
+  </text>
+</svg>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="400" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    FULL-STACK GEOSEG PLATFORM: REACT 18 + FASTAPI + PYTORCH + C++17 (PAPER §4 &amp; TABLE 2–3)
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    7 Frontend Views · Asynchronous FastAPI Job Architecture · Snake↔Camel Adapter · Native C++17 / pybind11 Module
+  </text>
+
+  <!-- Column 1: React 18 Frontend -->
+  <g transform="translate(24, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="275" height="308" rx="12" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <rect width="275" height="30" rx="12" fill="#0369a1" opacity="0.5"/>
+    <text x="137" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#e0f2fe">FRONTEND (REACT 18 + LEAFLET)</text>
+    <text x="14" y="48" font-size="9" fill="#94a3b8">Vite · TypeScript · Tailwind CSS v4</text>
+    <rect x="14" y="58" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="74" font-size="9" fill="#7dd3fc">1. Home.tsx — Overview &amp; Bands</text>
+    <rect x="14" y="87" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="103" font-size="9" fill="#7dd3fc">2. Training.tsx — Live Epoch Curves</text>
+    <rect x="14" y="116" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="132" font-size="9" fill="#7dd3fc">3. Inference.tsx — Upload &amp; Overlay</text>
+    <rect x="14" y="145" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="161" font-size="9" fill="#7dd3fc">4. MapView.tsx — AOI Box &amp; GEE</text>
+    <rect x="14" y="174" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="190" font-size="9" fill="#7dd3fc">5. Results.tsx — Split Slider &amp; Area</text>
+    <rect x="14" y="203" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="219" font-size="9" fill="#7dd3fc">6. CppDemo.tsx — Native Benchmark</text>
+    <rect x="14" y="232" width="247" height="24" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="24" y="248" font-size="9" fill="#7dd3fc">7. SuperResolution.tsx — 1×/4×/8×</text>
+    <rect x="14" y="266" width="247" height="30" rx="6" fill="#082f49" stroke="#06b6d4"/>
+    <text x="137" y="285" text-anchor="middle" font-size="8.8" fill="#67e8f9">caseTransform.ts (camel ↔ snake)</text>
+  </g>
+  <line x1="299" y1="222" x2="328" y2="222" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Column 2: FastAPI REST Service -->
+  <g transform="translate(332, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="310" height="308" rx="12" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.4"/>
+    <rect width="310" height="30" rx="12" fill="#047857" opacity="0.5"/>
+    <text x="155" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#d1fae5">FASTAPI REST SERVICE (TABLE 3)</text>
+    <text x="14" y="48" font-size="9" fill="#94a3b8">Uvicorn · Pydantic v2 · Path-Safe I/O</text>
+
+    <rect x="14" y="58" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="76" font-size="9" fill="#34d399">GET  /api/health</text>
+    <text x="155" y="76" font-size="8.5" fill="#94a3b8">GPU discovery</text>
+
+    <rect x="14" y="91" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="109" font-size="9" fill="#34d399">POST/GET /api/training/*</text>
+    <text x="172" y="109" font-size="8.5" fill="#94a3b8">Subprocess + log</text>
+
+    <rect x="14" y="124" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="142" font-size="9" fill="#34d399">POST/GET /api/inference/*</text>
+    <text x="176" y="142" font-size="8.5" fill="#94a3b8">≤100MB · 2s poll</text>
+
+    <rect x="14" y="157" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="175" font-size="9" fill="#34d399">GET  /api/results/*</text>
+    <text x="155" y="175" font-size="8.5" fill="#94a3b8">GeoTIFF + PNG</text>
+
+    <rect x="14" y="190" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="208" font-size="9" fill="#34d399">POST /api/aoi/export</text>
+    <text x="155" y="208" font-size="8.5" fill="#94a3b8">GEE / synthetic</text>
+
+    <rect x="14" y="223" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="241" font-size="9" fill="#34d399">POST /api/cpp-engine/run</text>
+    <text x="176" y="241" font-size="8.5" fill="#94a3b8">C++17 bench</text>
+
+    <rect x="14" y="256" width="282" height="28" rx="5" fill="#090f1d" stroke="#1e293b"/>
+    <text x="22" y="274" font-size="9" fill="#34d399">GET/POST /api/sr/*</text>
+    <text x="155" y="274" font-size="8.5" fill="#94a3b8">PSISRNet + AID</text>
+  </g>
+  <line x1="642" y1="150" x2="670" y2="150" stroke="#c084fc" stroke-width="2" marker-end="url(#arrViolet)"/>
+  <line x1="642" y1="300" x2="670" y2="300" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <!-- Column 3 Top: Python/PyTorch Engine -->
+  <g transform="translate(674, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="262" height="148" rx="12" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.4"/>
+    <rect width="262" height="28" rx="12" fill="#6b21a8" opacity="0.5"/>
+    <text x="131" y="19" text-anchor="middle" font-size="10.5" font-weight="800" fill="#f3e8ff">AI &amp; GIS ENGINE (PYTHON)</text>
+    <text x="14" y="48" font-size="9" fill="#e2e8f0">• PyTorch 2.11 (CUDA 12.8)</text>
+    <text x="14" y="66" font-size="9" fill="#cbd5e1">• TorchGeo, SMP, Kornia</text>
+    <text x="14" y="84" font-size="9" fill="#cbd5e1">• rasterio, GDAL, GEE API</text>
+    <text x="14" y="102" font-size="9" fill="#34d399">• src/infer.py: prod tiling</text>
+    <text x="14" y="120" font-size="9" fill="#34d399">  &amp; 2D feather blending</text>
+    <text x="14" y="138" font-size="8.5" fill="#94a3b8">• RTX 5050 Laptop GPU (8GB)</text>
+  </g>
+
+  <!-- Column 3 Bottom: C++17 Native Engine -->
+  <g transform="translate(674, 228)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="262" height="148" rx="12" fill="url(#cardBg)" stroke="#f59e0b" stroke-width="1.4"/>
+    <rect width="262" height="28" rx="12" fill="#b45309" opacity="0.5"/>
+    <text x="131" y="19" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fef3c7">NATIVE C++17 KERNEL</text>
+    <text x="14" y="48" font-size="9" fill="#e2e8f0">• geoseg_lib + geoseg_backend</text>
+    <text x="14" y="66" font-size="9" fill="#cbd5e1">• Optional pybind11 module</text>
+    <text x="14" y="84" font-size="9" fill="#cbd5e1">• Image&lt;T&gt;, BandMathEngine,</text>
+    <text x="14" y="102" font-size="9" fill="#cbd5e1">  TileManager, GeoTIFFHandler</text>
+    <text x="14" y="120" font-size="9" fill="#fbbf24">• 7 OOP Paradigms + RAII</text>
+    <text x="14" y="138" font-size="8.5" fill="#94a3b8">• Reached via /api/cpp-engine</text>
+  </g>
+</svg>

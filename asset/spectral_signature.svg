@@ -105,7 +105,7 @@
 
   <!-- 4. URBAN BUILT-UP / CONCRETE (Relatively flat, gentle rise) -->
   <path d="M 95,245 Q 160,230 230,215 T 370,200 C 470,190 550,185 630,175 C 700,170 740,170 780,165"
-        fill="none" stroke="url(#urbanGrad)" stroke-width="2" stroke-dasharray="6,4" stroke-linecap="round"
+        fill="none" stroke="url(#urbanGrad)" stroke-width="2" stroke-linecap="round"
         stroke-dasharray="1200" stroke-dashoffset="1200"
         style="animation:drawUrban 2.5s ease-out .8s forwards"/>
 

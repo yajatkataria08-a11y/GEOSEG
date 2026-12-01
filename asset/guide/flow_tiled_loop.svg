@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="280" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="280" rx="16" fill="url(#dots)" opacity="0.6"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 5: SLIDING-WINDOW TILED INFERENCE &amp; FEATHER ACCUMULATION LOOP (src/infer.py)
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <!-- Init -->
+    <rect x="20" y="54" width="150" height="72" rx="9" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="95" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">1. Open Raster</text>
+    <text x="95" y="92" text-anchor="middle" font-size="8.5" fill="#cbd5e1">rasterio.open()</text>
+    <text x="95" y="108" text-anchor="middle" font-size="8.2" fill="#94a3b8">Read CRS + Affine</text>
+    <line x1="170" y1="90" x2="194" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="198" y="54" width="165" height="72" rx="9" fill="url(#nodeBg)" stroke="#a855f7"/>
+    <text x="280" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">2. Grid &amp; Buffers</text>
+    <text x="280" y="92" text-anchor="middle" font-size="8.5" fill="#cbd5e1">S=512, O=32, s=480</text>
+    <text x="280" y="108" text-anchor="middle" font-size="8.2" fill="#c084fc">Alloc A_prob, A_w</text>
+    <line x1="363" y1="90" x2="387" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <!-- Loop Box -->
+    <rect x="391" y="44" width="385" height="162" rx="12" fill="#070d1b" stroke="#22d3ee" stroke-dasharray="6,4"/>
+    <text x="583" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#22d3ee">BATCHED TILE LOOP (k = 1 … N_tiles)</text>
+
+    <rect x="404" y="72" width="112" height="58" rx="7" fill="url(#nodeBg)" stroke="#38bdf8"/>
+    <text x="460" y="91" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7dd3fc">3. Read Window</text>
+    <text x="460" y="106" text-anchor="middle" font-size="8" fill="#cbd5e1">÷10k + Zero-Pad</text>
+    <text x="460" y="119" text-anchor="middle" font-size="8" fill="#94a3b8">+3 Indices (16ch)</text>
+    <line x1="516" y1="101" x2="532" y2="101" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="536" y="72" width="108" height="58" rx="7" fill="url(#nodeBg)" stroke="#10b981"/>
+    <text x="590" y="91" text-anchor="middle" font-size="8.8" font-weight="700" fill="#6ee7b7">4. GPU Infer</text>
+    <text x="590" y="106" text-anchor="middle" font-size="8" fill="#cbd5e1">U-Net Forward</text>
+    <text x="590" y="119" text-anchor="middle" font-size="8" fill="#34d399">Softmax P_k</text>
+    <line x1="644" y1="101" x2="660" y2="101" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrC)"/>
+
+    <rect x="664" y="72" width="102" height="58" rx="7" fill="url(#nodeBg)" stroke="#ec4899"/>
+    <text x="715" y="91" text-anchor="middle" font-size="8.8" font-weight="700" fill="#f9a8d4">5. Accumulate</text>
+    <text x="715" y="106" text-anchor="middle" font-size="8" fill="#cbd5e1">A_prob+=P_k⊙W</text>
+    <text x="715" y="119" text-anchor="middle" font-size="8" fill="#f472b6">A_w += W_2D</text>
+
+    <!-- Decision Diamond -->
+    <polygon points="583,144 636,168 583,192 530,168" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4"/>
+    <text x="583" y="171" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fde68a">More Tiles?</text>
+    <path d="M 715 130 L 715 168 L 640 168" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrA)"/>
+    <path d="M 530 168 L 460 168 L 460 134" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrA)"/>
+    <text x="488" y="162" font-size="8" font-weight="700" fill="#fbbf24">YES</text>
+
+    <!-- Exit Loop -->
+    <path d="M 583 192 L 583 224 L 796 224 L 796 130" fill="none" stroke="#34d399" stroke-width="1.8"/>
+    <line x1="776" y1="101" x2="792" y2="101" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+    <text x="774" y="90" font-size="8" font-weight="700" fill="#34d399">DONE</text>
+
+    <rect x="796" y="54" width="144" height="72" rx="9" fill="#052e16" stroke="#10b981" stroke-width="1.5"/>
+    <text x="868" y="75" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">6. Normalize</text>
+    <text x="868" y="92" text-anchor="middle" font-size="8.5" fill="#f8fafc">argmax(A_prob/A_w)</text>
+    <text x="868" y="108" text-anchor="middle" font-size="8.2" fill="#34d399">Write GeoTIFF</text>
+
+    <rect x="20" y="216" width="520" height="44" rx="8" fill="#090f1d" stroke="#334155"/>
+    <text x="280" y="242" text-anchor="middle" font-size="9" fill="#94a3b8">
+      Output GeoTIFF inherits source CRS (e.g. EPSG:32643) &amp; 6-param affine transform (Eq. 42)
+    </text>
+  </g>
+</svg>

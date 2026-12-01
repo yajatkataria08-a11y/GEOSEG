@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="440" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="440" rx="16" fill="url(#gridDots)" opacity="0.6"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="912" height="48" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="42" y="40" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    GEOSEG END-TO-END SYSTEM ARCHITECTURE &amp; INFERENCE PIPELINE (PAPER FIG. 1)
+  </text>
+  <text x="42" y="56" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Integrated Multispectral Segmentation + Optional Progressive Super-Resolution + CRS-Preserving GeoTIFF Export
+  </text>
+  <rect x="780" y="29" width="142" height="24" rx="6" fill="#083344" stroke="#06b6d4"/>
+  <text x="851" y="45" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#22d3ee">16-CH + 10m GSD</text>
+
+  <!-- Row 1: 4 Pipeline Stages -->
+  <!-- Box 1 -->
+  <g transform="translate(24, 86)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="205" height="122" rx="10" fill="url(#cardBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <rect width="205" height="26" rx="10" fill="#0369a1" opacity="0.45"/>
+    <text x="102" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#7dd3fc">1. INPUT SCENE INGESTION</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">Sentinel-2 L2A / Optical</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• Formats: .tif, .tiff, .png, .jpg</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• 13 Bands: B01 ... B12</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• GEE ≤10% cloud / synthetic</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#38bdf8">Max upload: 100 MB (FastAPI)</text>
+  </g>
+  <line x1="229" y1="147" x2="255" y2="147" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Box 2 -->
+  <g transform="translate(259, 86)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="215" height="122" rx="10" fill="url(#cardBg)" stroke="#10b981" stroke-width="1.4"/>
+    <rect width="215" height="26" rx="10" fill="#047857" opacity="0.45"/>
+    <text x="107" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#6ee7b7">2. RADIOMETRY &amp; INDICES</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">ρ = clamp(DN / 10000, 0, 1)</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• NDVI = (B08-B04)/(B08+B04+ε)</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• NDWI = (B03-B08)/(B03+B08+ε)</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• NDBI = (B11-B08)/(B11+B08+ε)</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#34d399">Tensor Stack: 13 → 16 Channels</text>
+  </g>
+  <line x1="474" y1="147" x2="500" y2="147" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Box 3 -->
+  <g transform="translate(504, 86)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="205" height="122" rx="10" fill="url(#cardBg)" stroke="#a855f7" stroke-width="1.4"/>
+    <rect width="205" height="26" rx="10" fill="#6b21a8" opacity="0.45"/>
+    <text x="102" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#d8b4fe">3. SLIDING-WINDOW TILER</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">Tile Grid Decomposition</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• Tile Size S: 256 / 512 / 1024</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• Overlap O: 0 / 32 / 64 px</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• Stride s = S − O (def. 480)</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#c084fc">Zero-pads boundary edge tiles</text>
+  </g>
+  <line x1="709" y1="147" x2="735" y2="147" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrAmber)"/>
+
+  <!-- Box 4 (Optional Dashed PSISRNet) -->
+  <g transform="translate(739, 86)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="197" height="122" rx="10" fill="#090f1d" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6,4"/>
+    <rect width="197" height="26" rx="10" fill="#92400e" opacity="0.4"/>
+    <text x="98" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#fde68a">4. PSISRNET (OPTIONAL)</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">3-Stage Progressive SR</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• 2× → 4× → 8× UBCF Cascade</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• 3-ch RGB (AID trained)</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• 22.91M params (F=128)</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#fbbf24">26.44 / 24.10 / 22.93 dB</text>
+  </g>
+
+  <!-- Vertical Connector Row 1 -> Row 2 -->
+  <path d="M 837 208 L 837 236" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Row 2: Right to Left (Boxes 5 -> 8) -->
+  <!-- Box 5 -->
+  <g transform="translate(739, 240)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="197" height="122" rx="10" fill="url(#cardBg)" stroke="#22d3ee" stroke-width="1.4"/>
+    <rect width="197" height="26" rx="10" fill="#0e7490" opacity="0.45"/>
+    <text x="98" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#67e8f9">5. SEGMENTATION CORE</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">U-Net (ResNet-34 16-ch)</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• 3→16 weight exp. (×3/16)</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• 11 IGBP Land Classes</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• Also: ColNet, UNetFormer,</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#22d3ee">  FarSeg (pipeline-verified)</text>
+  </g>
+  <line x1="739" y1="301" x2="713" y2="301" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Box 6 -->
+  <g transform="translate(504, 240)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="205" height="122" rx="10" fill="url(#cardBg)" stroke="#ec4899" stroke-width="1.4"/>
+    <rect width="205" height="26" rx="10" fill="#9d174d" opacity="0.45"/>
+    <text x="102" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#f9a8d4">6. 2D FEATHER BLENDING</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">Seam-Free Canvas Fusion</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• W2D(y,x) = w1D(y) · w1D(x)</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• A_prob += P_k ⊙ W2D</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• Class = argmax(A_prob / A_w)</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#f472b6">Exact sum=1 in overlap zones</text>
+  </g>
+  <line x1="504" y1="301" x2="478" y2="301" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Box 7 -->
+  <g transform="translate(259, 240)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="215" height="122" rx="10" fill="url(#cardBg)" stroke="#34d399" stroke-width="1.4"/>
+    <rect width="215" height="26" rx="10" fill="#065f46" opacity="0.45"/>
+    <text x="107" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#6ee7b7">7. GEOTIFF &amp; GIS EXPORT</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">Spatial Metadata Preserved</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• Source CRS (e.g. EPSG:32643)</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• 6-param Affine Transform</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• Class Area A_c = N_c · GSD²</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#34d399">Ready for QGIS / ArcGIS</text>
+  </g>
+  <line x1="259" y1="301" x2="233" y2="301" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+  <!-- Box 8 -->
+  <g transform="translate(24, 240)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="205" height="122" rx="10" fill="url(#cardBg)" stroke="#60a5fa" stroke-width="1.4"/>
+    <rect width="205" height="26" rx="10" fill="#1d4ed8" opacity="0.45"/>
+    <text x="102" y="17" text-anchor="middle" font-size="10" font-weight="800" fill="#bfdbfe">8. WEB GIS &amp; REST PORTAL</text>
+    <text x="14" y="48" font-size="10" font-weight="700" fill="#f8fafc">FastAPI + React 18 + Leaflet</text>
+    <text x="14" y="65" font-size="9.5" fill="#94a3b8">• 7 UI Pages (Map, Train, SR…)</text>
+    <text x="14" y="81" font-size="9.5" fill="#94a3b8">• Split-Slider RGB vs Mask</text>
+    <text x="14" y="97" font-size="9.5" fill="#94a3b8">• Async job polling (2s)</text>
+    <text x="14" y="113" font-size="9" font-weight="700" fill="#60a5fa">+ Native C++17 / pybind11</text>
+  </g>
+
+  <!-- Footer Note -->
+  <rect x="24" y="378" width="912" height="44" rx="8" fill="#090f1d" stroke="#1e293b"/>
+  <text x="480" y="397" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#cbd5e1">
+    Production inference (src/infer.py) runs tiling &amp; feather blending in Python/PyTorch behind FastAPI;
+  </text>
+  <text x="480" y="413" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    the C++17 engine (backend/) runs via /api/cpp-engine/run and pybind11 bindings.
+  </text>
+</svg>

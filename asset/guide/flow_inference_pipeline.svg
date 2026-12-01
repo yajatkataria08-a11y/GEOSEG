@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="280" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="280" rx="16" fill="url(#dots)" opacity="0.6"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 1: END-TO-END GEOSEG INFERENCE WORKFLOW (PAPER FIG. 1)
+  </text>
+
+  <!-- Top Main Chain: 5 nodes -->
+  <g font-family="ui-monospace,Consolas,monospace">
+    <rect x="20" y="54" width="155" height="72" rx="10" fill="url(#nodeBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="97" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#7dd3fc">1. Input Scene</text>
+    <text x="97" y="92" text-anchor="middle" font-size="8.8" fill="#cbd5e1">.tif / .png / .jpg</text>
+    <text x="97" y="108" text-anchor="middle" font-size="8.5" fill="#94a3b8">GEE L2A or Synthetic</text>
+
+    <line x1="175" y1="90" x2="202" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="206" y="54" width="168" height="72" rx="10" fill="url(#nodeBg)" stroke="#10b981" stroke-width="1.4"/>
+    <text x="290" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#6ee7b7">2. Norm + Indices</text>
+    <text x="290" y="92" text-anchor="middle" font-size="8.8" fill="#cbd5e1">clip(DN/10000, 0, 1)</text>
+    <text x="290" y="108" text-anchor="middle" font-size="8.5" fill="#34d399">+NDVI/NDWI/NDBI (16ch)</text>
+
+    <line x1="374" y1="90" x2="401" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="405" y="54" width="155" height="72" rx="10" fill="url(#nodeBg)" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="482" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#d8b4fe">3. Tile Slicing</text>
+    <text x="482" y="92" text-anchor="middle" font-size="8.8" fill="#cbd5e1">S ∈ {256, 512, 1024}</text>
+    <text x="482" y="108" text-anchor="middle" font-size="8.5" fill="#94a3b8">Overlap O ∈ {0, 32, 64}</text>
+
+    <!-- Branch to Optional PSISRNet -->
+    <path d="M 482 126 L 482 178" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrA)"/>
+    <text x="492" y="158" font-size="8.5" fill="#fde68a">Optional 3-ch RGB</text>
+
+    <rect x="405" y="182" width="155" height="68" rx="10" fill="#090f1d" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6,4"/>
+    <text x="482" y="204" text-anchor="middle" font-size="10" font-weight="800" fill="#fde68a">PSISRNet (Opt.)</text>
+    <text x="482" y="220" text-anchor="middle" font-size="8.8" fill="#cbd5e1">2× → 4× → 8× UBCF</text>
+    <text x="482" y="236" text-anchor="middle" font-size="8.5" fill="#fbbf24">3-Stage Cascade</text>
+
+    <!-- Direct arrow Tile -> Segmentation -->
+    <line x1="560" y1="90" x2="592" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+    <!-- Optional arrow PSISR -> Segmentation -->
+    <path d="M 560 216 L 675 216 L 675 130" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrA)"/>
+
+    <rect x="596" y="54" width="160" height="72" rx="10" fill="url(#nodeBg)" stroke="#22d3ee" stroke-width="1.6"/>
+    <text x="676" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#67e8f9">4. Segmentation</text>
+    <text x="676" y="92" text-anchor="middle" font-size="8.8" fill="#cbd5e1">U-Net (ResNet-34 16ch)</text>
+    <text x="676" y="108" text-anchor="middle" font-size="8.5" fill="#94a3b8">ColNet/UNetFormer/FarSeg</text>
+
+    <line x1="756" y1="90" x2="784" y2="90" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="788" y="54" width="152" height="72" rx="10" fill="url(#nodeBg)" stroke="#ec4899" stroke-width="1.4"/>
+    <text x="864" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#f9a8d4">5. Feather Blend</text>
+    <text x="864" y="92" text-anchor="middle" font-size="8.8" fill="#cbd5e1">W_2D = w_1D(y)·w_1D(x)</text>
+    <text x="864" y="108" text-anchor="middle" font-size="8.5" fill="#f472b6">Accumulate &amp; argmax</text>
+
+    <path d="M 864 126 L 864 178" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+
+    <rect x="740" y="182" width="200" height="68" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.5"/>
+    <text x="840" y="204" text-anchor="middle" font-size="10" font-weight="800" fill="#6ee7b7">6. GeoTIFF + Web GIS</text>
+    <text x="840" y="220" text-anchor="middle" font-size="8.8" fill="#d1fae5">Preserves CRS &amp; Affine</text>
+    <text x="840" y="236" text-anchor="middle" font-size="8.5" fill="#34d399">React + Leaflet Portal</text>
+  </g>
+</svg>

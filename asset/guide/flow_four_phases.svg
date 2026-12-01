@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" width="960" height="190">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="190" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 6: 4-PHASE PROGRESSIVE VALIDATION GATEWAY
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <rect x="22" y="52" width="205" height="106" rx="10" fill="url(#nodeBg)" stroke="#38bdf8" stroke-width="1.4"/>
+    <text x="124" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7dd3fc">Phase 1 · EuroSAT</text>
+    <text x="124" y="94" text-anchor="middle" font-size="9" fill="#cbd5e1">SimpleCNN (13 → 10)</text>
+    <text x="124" y="112" text-anchor="middle" font-size="8.8" fill="#94a3b8">Gate: Acc &gt; 90%</text>
+    <text x="124" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#38bdf8">Pass: &gt; 93% Acc</text>
+    <line x1="227" y1="105" x2="255" y2="105" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="259" y="52" width="205" height="106" rx="10" fill="url(#nodeBg)" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="361" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#d8b4fe">Phase 2 · DeepGlobe</text>
+    <text x="361" y="94" text-anchor="middle" font-size="9" fill="#cbd5e1">U-Net ResNet-34 (3 → 7)</text>
+    <text x="361" y="112" text-anchor="middle" font-size="8.8" fill="#94a3b8">Gate: mIoU &gt; 0.45</text>
+    <text x="361" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#c084fc">Pass: &gt; 0.52 mIoU</text>
+    <line x1="464" y1="105" x2="492" y2="105" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="496" y="52" width="205" height="106" rx="10" fill="url(#nodeBg)" stroke="#10b981" stroke-width="1.4"/>
+    <text x="598" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6ee7b7">Phase 3 · SEN12MS</text>
+    <text x="598" y="94" text-anchor="middle" font-size="9" fill="#cbd5e1">16-ch U-Net (16 → 11)</text>
+    <text x="598" y="112" text-anchor="middle" font-size="8.8" fill="#94a3b8">Gate: mIoU &gt; 0.70</text>
+    <text x="598" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#34d399">Rec: &gt; 0.74 (74.2%)*</text>
+    <line x1="701" y1="105" x2="729" y2="105" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC)"/>
+
+    <rect x="733" y="52" width="205" height="106" rx="10" fill="url(#nodeBg)" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="835" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde68a">Phase 4 · AOI Deploy</text>
+    <text x="835" y="94" text-anchor="middle" font-size="9" fill="#cbd5e1">Tiled Feather GeoTIFF</text>
+    <text x="835" y="112" text-anchor="middle" font-size="8.8" fill="#94a3b8">Gate: &lt; 1.5 s / tile</text>
+    <text x="835" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fbbf24">Rec: &lt; 1.5 s / tile*</text>
+  </g>
+</svg>

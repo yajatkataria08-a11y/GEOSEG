@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <marker id="arrCyan" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrViolet" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrRose" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#fb7185"/>
+    </marker>
+    <pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="320" rx="16" fill="url(#bgDark)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="30" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" fill="#f8fafc">
+    SPATIAL AUTOCORRELATION &amp; SCENE-LEVEL SPLIT PROTECTION (PAPER §3.7)
+  </text>
+  <text x="480" y="48" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#94a3b8">
+    Preventing geographic memorization in SEN12MS via deterministic ROIs&lt;season&gt;_&lt;scene_id&gt; grouping (80/20 by scene)
+  </text>
+
+  <!-- Left: Bad Random Patch Split -->
+  <g transform="translate(26, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="438" height="226" rx="12" fill="#180c14" stroke="#f43f5e" stroke-width="1.4"/>
+    <text x="219" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#fda4af">✗ NAIVE PATCH-LEVEL RANDOM SPLIT (LEAKAGE)</text>
+
+    <!-- Grid of mixed train/val patches -->
+    <g transform="translate(34, 44)">
+      <rect x="0" y="0" width="52" height="36" rx="4" fill="#0369a1" stroke="#38bdf8"/><text x="26" y="22" text-anchor="middle" font-size="9" fill="#fff">Train</text>
+      <rect x="58" y="0" width="52" height="36" rx="4" fill="#be123c" stroke="#fda4af"/><text x="84" y="22" text-anchor="middle" font-size="9" fill="#fff">Val</text>
+      <rect x="116" y="0" width="52" height="36" rx="4" fill="#0369a1" stroke="#38bdf8"/><text x="142" y="22" text-anchor="middle" font-size="9" fill="#fff">Train</text>
+      <rect x="174" y="0" width="52" height="36" rx="4" fill="#0369a1" stroke="#38bdf8"/><text x="200" y="22" text-anchor="middle" font-size="9" fill="#fff">Train</text>
+
+      <rect x="0" y="42" width="52" height="36" rx="4" fill="#be123c" stroke="#fda4af"/><text x="26" y="64" text-anchor="middle" font-size="9" fill="#fff">Val</text>
+      <rect x="58" y="42" width="52" height="36" rx="4" fill="#0369a1" stroke="#38bdf8"/><text x="84" y="64" text-anchor="middle" font-size="9" fill="#fff">Train</text>
+      <rect x="116" y="42" width="52" height="36" rx="4" fill="#be123c" stroke="#fda4af"/><text x="142" y="64" text-anchor="middle" font-size="9" fill="#fff">Val</text>
+      <rect x="174" y="42" width="52" height="36" rx="4" fill="#0369a1" stroke="#38bdf8"/><text x="200" y="64" text-anchor="middle" font-size="9" fill="#fff">Train</text>
+      <text x="255" y="24" font-size="9" fill="#fda4af">Same landscape</text>
+      <text x="255" y="40" font-size="9" fill="#fda4af">mixed in both!</text>
+      <text x="255" y="62" font-size="9" fill="#fecdd3">Model memorizes</text>
+      <text x="255" y="76" font-size="9" fill="#fecdd3">local terrain.</text>
+    </g>
+
+    <text x="219" y="154" text-anchor="middle" font-size="9.5" fill="#fecdd3">• Adjacent patches share identical rivers, soils &amp; roofs</text>
+    <text x="219" y="174" text-anchor="middle" font-size="9.5" fill="#fecdd3">• Validation mIoU looks artificially high</text>
+    <text x="219" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fda4af">• Fails when deployed onto unseen geographic regions</text>
+  </g>
+
+  <!-- Right: Good Scene-Level Split -->
+  <g transform="translate(496, 68)" font-family="ui-monospace,Consolas,monospace">
+    <rect width="438" height="226" rx="12" fill="#062019" stroke="#10b981" stroke-width="1.4"/>
+    <text x="219" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#6ee7b7">✓ GEOSEG SCENE-LEVEL SPLIT (ZERO LEAKAGE)</text>
+
+    <!-- Scene A (All Train) & Scene B (All Val) -->
+    <g transform="translate(24, 44)">
+      <rect x="0" y="0" width="180" height="82" rx="6" fill="#082f49" stroke="#38bdf8"/>
+      <text x="90" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#7dd3fc">Scene A (80% of Scenes)</text>
+      <rect x="12" y="26" width="46" height="22" rx="3" fill="#0284c7"/><text x="35" y="40" text-anchor="middle" font-size="8" fill="#fff">Train</text>
+      <rect x="66" y="26" width="46" height="22" rx="3" fill="#0284c7"/><text x="89" y="40" text-anchor="middle" font-size="8" fill="#fff">Train</text>
+      <rect x="120" y="26" width="46" height="22" rx="3" fill="#0284c7"/><text x="143" y="40" text-anchor="middle" font-size="8" fill="#fff">Train</text>
+      <text x="90" y="68" text-anchor="middle" font-size="8" fill="#bae6fd">100% Training Only</text>
+
+      <rect x="208" y="0" width="180" height="82" rx="6" fill="#052e16" stroke="#10b981"/>
+      <text x="298" y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#6ee7b7">Scene B (20% of Scenes)</text>
+      <rect x="220" y="26" width="46" height="22" rx="3" fill="#059669"/><text x="243" y="40" text-anchor="middle" font-size="8" fill="#fff">Val</text>
+      <rect x="274" y="26" width="46" height="22" rx="3" fill="#059669"/><text x="297" y="40" text-anchor="middle" font-size="8" fill="#fff">Val</text>
+      <rect x="328" y="26" width="46" height="22" rx="3" fill="#059669"/><text x="351" y="40" text-anchor="middle" font-size="8" fill="#fff">Val</text>
+      <text x="298" y="68" text-anchor="middle" font-size="8" fill="#a7f3d0">100% Validation Only</text>
+    </g>
+
+    <text x="219" y="154" text-anchor="middle" font-size="9.5" fill="#d1fae5">• Grouped by ROIs&lt;season&gt;_&lt;scene_id&gt; in src/datasets/sen12ms.py</text>
+    <text x="219" y="174" text-anchor="middle" font-size="9.5" fill="#d1fae5">• Shuffled by scene with fixed seed = 42</text>
+    <text x="219" y="194" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6ee7b7">• Tests true cross-region generalization on unseen scenes</text>
+  </g>
+</svg>

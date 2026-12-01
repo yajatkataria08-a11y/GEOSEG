@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13203b"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrV" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 z" fill="#f472b6"/>
+    </marker>
+    <marker id="umlInh" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <polygon points="0,0 0,10 9,5" fill="#0b132b" stroke="#22d3ee" stroke-width="1.5"/>
+    </marker>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1e293b"/>
+    </pattern>
+</defs>
+  <rect width="960" height="340" rx="16" fill="url(#fbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="480" y="28" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#f8fafc">
+    FLOW DIAGRAM 8: ASYNC FASTAPI + REACT INFERENCE SEQUENCE DIAGRAM
+  </text>
+
+  <g font-family="ui-monospace,Consolas,monospace">
+    <!-- 4 Actor Boxes -->
+    <rect x="40" y="48" width="165" height="34" rx="7" fill="#082f49" stroke="#38bdf8"/>
+    <text x="122" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7dd3fc">React 18 Client</text>
+
+    <rect x="275" y="48" width="165" height="34" rx="7" fill="#052e16" stroke="#10b981"/>
+    <text x="357" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#6ee7b7">FastAPI (api/)</text>
+
+    <rect x="510" y="48" width="175" height="34" rx="7" fill="#2e1065" stroke="#a855f7"/>
+    <text x="597" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#d8b4fe">Background Worker</text>
+
+    <rect x="755" y="48" width="170" height="34" rx="7" fill="#451a03" stroke="#f59e0b"/>
+    <text x="840" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">PyTorch CUDA</text>
+
+    <!-- Lifelines -->
+    <line x1="122" y1="82" x2="122" y2="316" stroke="#334155" stroke-dasharray="5,4"/>
+    <line x1="357" y1="82" x2="357" y2="316" stroke="#334155" stroke-dasharray="5,4"/>
+    <line x1="597" y1="82" x2="597" y2="316" stroke="#334155" stroke-dasharray="5,4"/>
+    <line x1="840" y1="82" x2="840" y2="316" stroke="#334155" stroke-dasharray="5,4"/>
+
+    <!-- Message 1 -->
+    <line x1="122" y1="108" x2="353" y2="108" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrC)"/>
+    <text x="238" y="102" text-anchor="middle" font-size="8.5" fill="#7dd3fc">1. POST /api/inference/predict (≤100MB)</text>
+
+    <!-- Message 2 (Self validate) -->
+    <rect x="350" y="114" width="14" height="26" fill="#10b981"/>
+    <text x="485" y="130" text-anchor="middle" font-size="8.5" fill="#6ee7b7">2. Validate .tif &amp; path traversal</text>
+
+    <!-- Message 3 (Return ticket) -->
+    <line x1="353" y1="152" x2="126" y2="152" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
+    <text x="238" y="146" text-anchor="middle" font-size="8.5" fill="#34d399">3. 200 OK { jobId, status: "pending" }</text>
+
+    <!-- Message 4 (Spawn worker) -->
+    <line x1="357" y1="176" x2="593" y2="176" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arrV)"/>
+    <text x="477" y="170" text-anchor="middle" font-size="8.5" fill="#d8b4fe">4. Spawn daemon thread</text>
+
+    <!-- Message 5 (GPU run) -->
+    <line x1="597" y1="202" x2="836" y2="202" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrA)"/>
+    <text x="718" y="196" text-anchor="middle" font-size="8.5" fill="#fde68a">5. run_inference_on_tif() (512×512)</text>
+
+    <!-- Poll Loop Box -->
+    <rect x="98" y="216" width="280" height="44" rx="6" fill="#090f1d" stroke="#38bdf8" stroke-dasharray="4,3"/>
+    <text x="238" y="232" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7dd3fc">6. Poll every 2s: GET /api/inference/result/&#123;id&#125;</text>
+    <text x="238" y="248" text-anchor="middle" font-size="8" fill="#94a3b8">Returns status: "running" until done</text>
+
+    <!-- Message 7 (GPU Done) -->
+    <line x1="836" y1="274" x2="601" y2="274" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrG)"/>
+    <text x="718" y="268" text-anchor="middle" font-size="8.5" fill="#a7f3d0">7. Write GeoTIFF + class shares</text>
+
+    <!-- Message 8 (Completed) -->
+    <line x1="353" y1="302" x2="126" y2="302" stroke="#34d399" stroke-width="2" marker-end="url(#arrG)"/>
+    <text x="238" y="296" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6ee7b7">8. { status: "completed", outputUrl, previewUrl }</text>
+  </g>
+</svg>
